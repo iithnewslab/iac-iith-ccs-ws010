@@ -1,0 +1,31 @@
+vm_name: vpnrtr
+vm_image: /var/lib/libvirt/images/debian-12-generic-amd64-20260210-2384.qcow2
+vm_disk: /var/lib/libvirt/images/{{ vm_name }}.qcow2
+vm_disk_size: 40 # in GB
+vm_interfaces:
+  - type: bridge #Bridge
+    source: br-wan
+  - type: bridge #Bridge
+    source: br-isl
+vm_definition: vm-definition.xml.j2
+user_name: owner
+ssh_pub_key: "{{ lookup('file', '~/.ssh/id_rsa.pub') }}"
+
+interfaces:
+  - name: enp1s0
+    parent: br-wan
+    mode: dhcp
+  - name: enp2s0
+    parent: br-isl
+    mode: static
+    address: 192.168.255.49/24
+
+lan_iface: enp2s0
+wg_interface: wg0
+#wg_ext_ip: 198.18.1.82
+wg_port: 51820
+wg_network: 192.168.9.0
+wg_int_ip: 192.168.9.49
+wg_cidr: 24
+wg_public_key: "NFHjT12ExlEiUV4zh2Ia0UBKrK49A5ImHk2M7K+U+wE="
+
